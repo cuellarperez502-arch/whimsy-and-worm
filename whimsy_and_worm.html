@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Whimsy and Worm - accesorios fuera de lo común. Peluches, llaveros, monederos y pequeñas rarezas.">
+  <title>Whimsy and Worm | Pequeñas rarezas</title>
+
+  <style>
+    :root {
+      --crema: #f7f0df;
+      --papel: #fffaf0;
+      --verde: #9bb7a5;
+      --verde-oscuro: #31483e;
+      --rosa: #cfa9a7;
+      --vino: #542d35;
+      --negro: #20201d;
+      --sombra: rgba(32, 32, 29, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--negro);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(207,169,167,.22) 0 4px, transparent 5px),
+        radial-gradient(circle at 90% 30%, rgba(155,183,165,.22) 0 5px, transparent 6px),
+        var(--crema);
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: "✦";
+      position: absolute;
+      font-size: 5rem;
+      color: var(--rosa);
+      opacity: .55;
+    }
+
+    header::before {
+      top: 70px;
+      left: 10%;
+      transform: rotate(-18deg);
+    }
+
+    header::after {
+      right: 10%;
+      bottom: 80px;
+      color: var(--verde);
+      transform: rotate(15deg);
+    }
+
+    .worm {
+      font-size: 5rem;
+      animation: flotar 3s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .marca {
+      font-size: clamp(3rem, 9vw, 7rem);
+      margin: 0;
+      letter-spacing: 5px;
+      color: var(--verde-oscuro);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .eslogan {
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      color: var(--vino);
+      font-style: italic;
+      margin: 20px 0 30px;
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 30px;
+      background: var(--verde-oscuro);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .25s;
+    }
+
+    .boton:hover {
+      background: var(--vino);
+      transform: translateY(-3px);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,250,240,.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(49,72,62,.15);
+      text-align: center;
+      padding: 12px;
+    }
+
+    nav a {
+      color: var(--verde-oscuro);
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--vino);
+    }
+
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 80px 22px;
+    }
+
+    .titulo-seccion {
+      text-align: center;
+      color: var(--verde-oscuro);
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .tarjeta {
+      background: var(--papel);
+      padding: 28px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 8px 25px var(--sombra);
+      border: 1px solid rgba(49,72,62,.12);
+      transition: .25s;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-6px) rotate(-1deg);
+    }
+
+    .icono {
+      font-size: 3.3rem;
+      margin-bottom: 8px;
+    }
+
+    .tarjeta h3 {
+      color: var(--vino);
+      margin: 8px 0;
+    }
+
+    .diferente {
+      background: var(--verde-oscuro);
+      color: white;
+      max-width: none;
+      text-align: center;
+    }
+
+    .diferente .contenido {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .diferente h2 {
+      color: #f7e8df;
+    }
+
+    .frase {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-style: italic;
+      margin: 25px 0;
+    }
+
+    .pasos {
+      counter-reset: paso;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .paso {
+      background: var(--papel);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 25px var(--sombra);
+    }
+
+    .paso::before {
+      counter-increment: paso;
+      content: counter(paso);
+      display: block;
+      width: 42px;
+      height: 42px;
+      line-height: 42px;
+      margin-bottom: 10px;
+      border-radius: 50%;
+      background: var(--rosa);
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+
+    .contacto {
+      background: var(--papel);
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 8px 25px var(--sombra);
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 20px;
+      background: var(--vino);
+      color: white;
+    }
+
+    footer strong {
+      color: #f4d9d1;
+    }
+
+    @media (max-width: 600px) {
+      nav a {
+        display: inline-block;
+        margin: 4px 7px;
+        font-size: .9rem;
+      }
+
+      section {
+        padding: 60px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- INICIO -->
+  <header id="inicio">
+    <div class="worm">🪱</div>
+    <h1 class="marca">Whimsy &amp; Worm</h1>
+    <p class="eslogan">Pequeñas rarezas para llevar contigo.</p>
+    <a class="boton" href="#productos">Descubrir la colección ✦</a>
+  </header>
+
+  <!-- MENÚ -->
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#innovacion">Innovación</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- PRODUCTOS -->
+  <section id="productos">
+    <h2 class="titulo-seccion">Nuestros productos</h2>
+    <p class="intro">
+      Accesorios creados para quienes prefieren llevar consigo algo
+      diferente, curioso y lleno de personalidad.
+    </p>
+
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <div class="icono">🧸</div>
+        <h3>Peluches</h3>
+        <p>Criaturas adorables, extrañas y un poquito inquietantes.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono">🔑</div>
+        <h3>Llaveros</h3>
+        <p>Pequeñas rarezas para acompañarte dondequiera que vayas.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono">👛</div>
+        <h3>Monederos</h3>
+        <p>Prácticos, originales y alejados de los diseños convencionales.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono">🌙</div>
+        <h3>Accesorios</h3>
+        <p>Detalles únicos para expresar gustos, imaginación y personalidad.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAL -->
+  <section class="diferente" id="nosotros">
+    <div class="contenido">
+      <h2 class="titulo-seccion">¿Quiénes somos?</h2>
+      <p>
+        <strong>Whimsy &amp; Worm</strong> es un emprendimiento dedicado a crear
+        accesorios fuera de lo común. Nuestra inspiración nace de combinar
+        lo tierno, lo extraño, lo fantástico y lo misterioso.
+      </p>
+
+      <p class="frase">
+        “No queremos crear accesorios normales… queremos crear pequeñas rarezas.”
+      </p>
+
+      <p>
+        Cada producto busca tener una identidad propia y convertirse en una
+        forma divertida y creativa de expresar la personalidad de quien lo lleva.
+      </p>
+    </div>
+  </section>
+
+  <!-- INNOVACIÓN -->
+  <section id="innovacion">
+    <h2 class="titulo-seccion">Nuestra innovación ✦</h2>
+    <p class="intro">
+      Nuestra propuesta rompe con los diseños convencionales de accesorios.
+    </p>
+
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <div class="icono">👁️</div>
+        <h3>Diseños inesperados</h3>
+        <p>
+          Creamos formas, personajes y detalles que buscan despertar curiosidad.
+        </p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono">🖤</div>
+        <h3>Estilo sin límites</h3>
+        <p>
+          Mezclamos diferentes estilos sin depender de una sola estética.
+        </p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono">✨</div>
+        <h3>Personalidad</h3>
+        <p>
+          Cada pieza puede convertirse en una pequeña representación de quien la lleva.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso">
+    <h2 class="titulo-seccion">¿Cómo lo hacemos?</h2>
+    <p class="intro">
+      Detrás de cada pequeña rareza existe un proceso creativo.
+    </p>
+
+    <div class="pasos">
+      <article class="paso">
+        <h3>Idear</h3>
+        <p>
+          Creamos el concepto, personaje o diseño y pensamos qué lo hará diferente.
+        </p>
+      </article>
+
+      <article class="paso">
+        <h3>Crear</h3>
+        <p>
+          Seleccionamos los materiales y elaboramos el accesorio cuidando sus detalles.
+        </p>
+      </article>
+
+      <article class="paso">
+        <h3>Personalizar</h3>
+        <p>
+          Añadimos los detalles finales y revisamos el producto antes de entregarlo.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- OBJETIVO -->
+  <section>
+    <div class="contacto">
+      <h2 class="titulo-seccion">Nuestro objetivo</h2>
+      <p>
+        Convertir accesorios cotidianos en pequeñas piezas creativas capaces
+        de despertar curiosidad y expresar personalidad.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="contacto">
+      <h2 class="titulo-seccion">¿Encontrarás la tuya?</h2>
+      <p>
+        Gracias por visitar <strong>Whimsy &amp; Worm</strong>.
+      </p>
+      <p>
+        Próximamente podrás encontrar aquí nuestros productos,
+        novedades y formas de contacto.
+      </p>
+      <a class="boton" href="#inicio">Volver al inicio ↑</a>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>WHIMSY &amp; WORM</strong> 🪱</p>
+    <p>Pequeñas rarezas para llevar contigo.</p>
+    <p>&copy; 2026 Whimsy &amp; Worm</p>
+  </footer>
+
+</body>
+</html>
